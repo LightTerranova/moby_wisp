@@ -10,12 +10,12 @@ import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;
 
 // Resolvable UUID using BLE IRK design
-// UUID becomes prand(24) and 104 bits of AES-128(IRK, zero padding || prand)
+// UUID becomes prand(64) and 64 bits of AES-128(IRK, zero padding || prand)
 public final class ResolvableServiceUuid {
 
     public static final long ROTATION_PERIOD_MS = 15 * 60 * 1000L; // how long before forcing uuid to rotate
-    private static final int PRAND_BYTES = 3;
-    private static final int HASH_BYTES  = 13;
+    private static final int PRAND_BYTES = 8;
+    private static final int HASH_BYTES  = 8;
     private static final int IRK_BYTES   = 16;
     private static final SecureRandom RANDOM = new SecureRandom();
 
